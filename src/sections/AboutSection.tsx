@@ -1,22 +1,32 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   BookOpen,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   FileEdit,
   Globe,
   History,
   Mail,
   MapPin,
+  Maximize2,
   Phone,
   Quote,
   Sparkles,
   UserCheck,
+  X,
 } from 'lucide-react'
 import { BentoGrid } from '@/components/ui/bento-grid'
 import { BlurFade } from '@/components/ui/blur-fade'
 import { BorderBeam } from '@/components/ui/border-beam'
 import { MagicCard } from '@/components/ui/magic-card'
-import { schoolProfile, schoolStats } from '@/data/schoolData'
+import {
+  campusGallery,
+  schoolHistoryTimeline,
+  schoolProfile,
+  schoolStats,
+} from '@/data/schoolData'
 import { cn } from '@/lib/utils'
 
 type AboutTabId =
@@ -42,31 +52,19 @@ const ABOUT_TABS: AboutTabItem[] = [
     id: 'vision',
     label: 'วิสัยทัศน์',
     icon: Compass,
-    isEditablePlaceholder: true,
-    heading: 'วิสัยทัศน์สถานศึกษา (รอเชื่อมข้อมูลล่าสุดจากฐานข้อมูลโรงเรียน)',
-    body: 'ส่วนแสดงวิสัยทัศน์ของโรงเรียนบ้านป่าไผ่เตรียมไว้สำหรับเชื่อมข้อความจริงจากระบบ Google Apps Script ของสถานศึกษา เพื่อความถูกต้องตรงตามแผนพัฒนาคุณภาพการศึกษาฉบับล่าสุด',
-    detailNote:
-      'ช่องข้อมูลสำหรับผู้ดูแลเว็บไซต์: สามารถอัปเดตข้อความวิสัยทัศน์ได้โดยตรงเมื่อดึงข้อมูลจากฐานข้อมูลโรงเรียน',
+    isEditablePlaceholder: false,
+    heading: 'วิสัยทัศน์โรงเรียนบ้านป่าไผ่',
+    body: schoolProfile.vision,
+    detailNote: 'วิสัยทัศน์อย่างเป็นทางการของโรงเรียนบ้านป่าไผ่',
   },
   {
-    id: 'uniqueness',
-    label: 'เอกลักษณ์',
-    icon: Sparkles,
-    isEditablePlaceholder: true,
-    heading: 'เอกลักษณ์สถานศึกษา (รอเชื่อมข้อมูลล่าสุดจากฐานข้อมูลโรงเรียน)',
-    body: 'ช่องแสดงเอกลักษณ์ประจำโรงเรียนบ้านป่าไผ่ จัดเตรียมเป็นพื้นที่แก้ไขได้เพื่อรอรับข้อความทางการจากรายงานสารสนเทศและแผนปฏิบัติการประจำปีของโรงเรียน',
-    detailNote:
-      'หลีกเลี่ยงการสมมติข้อความเอง: แสดงสถานะรออัปเดตข้อความจริงจากสถานศึกษา',
-  },
-  {
-    id: 'identity',
-    label: 'อัตลักษณ์',
-    icon: UserCheck,
-    isEditablePlaceholder: true,
-    heading: 'อัตลักษณ์ผู้เรียน (รอเชื่อมข้อมูลล่าสุดจากฐานข้อมูลโรงเรียน)',
-    body: 'ช่องแสดงอัตลักษณ์ผู้เรียนของโรงเรียนบ้านป่าไผ่ พร้อมเชื่อมโยงกับคุณลักษณะอันพึงประสงค์และคำขวัญประจำโรงเรียนเมื่ออัปเดตข้อความจากฐานข้อมูล Apps Script',
-    detailNote:
-      'สถานะปัจจุบัน: พื้นที่ข้อมูลรออัปเดตข้อความทางการจากโรงเรียน',
+    id: 'history',
+    label: 'ประวัติสถานศึกษา',
+    icon: History,
+    isEditablePlaceholder: false,
+    heading: 'ประวัติโรงเรียนบ้านป่าไผ่ (พ.ศ. 2512 – ปัจจุบัน)',
+    body: `ก่อตั้งเมื่อ ${schoolProfile.foundedYearTh} บนที่ดินกองการสัตว์ทหารบก เนื้อที่ ${schoolProfile.landArea} ปัจจุบันบริหารงานโดย ${schoolProfile.director.name} ผู้อำนวยการสถานศึกษา`,
+    detailNote: 'ลำดับเหตุการณ์สำคัญตั้งแต่ก่อตั้งจนถึงปัจจุบัน',
   },
   {
     id: 'motto',
@@ -87,28 +85,59 @@ const ABOUT_TABS: AboutTabItem[] = [
     detailNote: `บริหารจัดการหลักสูตรและประกันคุณภาพภายใต้กลุ่มบริหารงานวิชาการ (${schoolStats.adminGroupsCount} กลุ่มงานหลัก)`,
   },
   {
-    id: 'history',
-    label: 'ประวัติสถานศึกษา',
-    icon: History,
+    id: 'uniqueness',
+    label: 'เอกลักษณ์',
+    icon: Sparkles,
     isEditablePlaceholder: true,
-    heading: 'ประวัติโรงเรียนบ้านป่าไผ่ (รอเชื่อมข้อความประวัติฉบับเต็ม)',
-    body: `${schoolProfile.nameTh} (${schoolProfile.nameEn}) ตั้งอยู่ที่ ${schoolProfile.address} สังกัด${schoolProfile.affiliation} (${schoolProfile.schoolGroup}) สำหรับบันทึกประวัติความเป็นมาและลำดับเหตุการณ์สำคัญฉบับเต็ม กำลังรอการอัปเดตจากฐานข้อมูล Google Apps Script ของโรงเรียน`,
-    detailNote:
-      'แสดงเฉพาะข้อเท็จจริงที่ยืนยันแล้วและระบุส่วนรออัปเดตอย่างตรงไปตรงมา',
+    heading: 'เอกลักษณ์สถานศึกษา (รออัปเดตข้อความล่าสุด)',
+    body: 'ช่องแสดงเอกลักษณ์ประจำโรงเรียนบ้านป่าไผ่ จัดเตรียมไว้สำหรับใส่ข้อความทางการจากแผนพัฒนาคุณภาพการศึกษาและสารสนเทศของโรงเรียน',
+    detailNote: 'สามารถเพิ่มข้อความจริงได้ที่ src/data/schoolData.ts',
+  },
+  {
+    id: 'identity',
+    label: 'อัตลักษณ์',
+    icon: UserCheck,
+    isEditablePlaceholder: true,
+    heading: 'อัตลักษณ์ผู้เรียน (รออัปเดตข้อความล่าสุด)',
+    body: 'ช่องแสดงอัตลักษณ์ผู้เรียนของโรงเรียนบ้านป่าไผ่ พร้อมเชื่อมโยงกับคุณลักษณะอันพึงประสงค์และวิสัยทัศน์ของสถานศึกษา',
+    detailNote: 'สามารถเพิ่มข้อความจริงได้ที่ src/data/schoolData.ts',
   },
 ]
 
 export function AboutSection() {
-  const [activeTabId, setActiveTabId] = useState<AboutTabId>('motto')
+  const [activeTabId, setActiveTabId] = useState<AboutTabId>('vision')
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+
   const activeTab =
     ABOUT_TABS.find((tab) => tab.id === activeTabId) ?? ABOUT_TABS[0]
   const ActiveIcon = activeTab.icon
 
+  useEffect(() => {
+    if (lightboxIndex === null) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLightboxIndex(null)
+      } else if (event.key === 'ArrowRight') {
+        setLightboxIndex((prev) =>
+          prev === null ? null : (prev + 1) % campusGallery.length
+        )
+      } else if (event.key === 'ArrowLeft') {
+        setLightboxIndex((prev) =>
+          prev === null
+            ? null
+            : (prev - 1 + campusGallery.length) % campusGallery.length
+        )
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [lightboxIndex])
+
+  const activePhoto =
+    lightboxIndex !== null ? campusGallery[lightboxIndex] : null
+
   return (
-    <section
-      id="about"
-      className="relative py-16 sm:py-22 lg:py-26"
-    >
+    <section id="about" className="relative py-16 sm:py-22 lg:py-26">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <BlurFade delay={0.05} inView>
@@ -117,11 +146,11 @@ export function AboutSection() {
               ABOUT BANPAPHAI SCHOOL
             </span>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-bpp-navy sm:text-4xl dark:text-white">
-              ข้อมูลพื้นฐานสถานศึกษาและผู้บริหาร
+              ข้อมูลสถานศึกษา วิสัยทัศน์ ประวัติ และอาคารสถานที่
             </h2>
             <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-              ศูนย์กลางข้อมูลองค์กร ผู้บริหารสถานศึกษา ผู้รับผิดชอบระบบสารสนเทศ
-              และกรอบอัตลักษณ์การจัดการเรียนรู้ของโรงเรียนบ้านป่าไผ่
+              ศูนย์กลางข้อมูลองค์กร ผู้บริหารสถานศึกษา ประวัติความเป็นมาตั้งแต่ พ.ศ. 2512
+              และภาพบรรยากาศจริงของโรงเรียนบ้านป่าไผ่
             </p>
           </div>
         </BlurFade>
@@ -143,19 +172,28 @@ export function AboutSection() {
                       ข้อมูลจำเพาะสถานศึกษา
                     </span>
                     <span className="text-xs font-medium text-muted-foreground">
-                      {schoolProfile.schoolGroup}
+                      ก่อตั้ง {schoolProfile.foundedYearTh} · เนื้อที่ {schoolProfile.landArea}
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-2xl font-bold text-bpp-navy dark:text-white">
-                    {schoolProfile.nameTh}
-                  </h3>
-                  <p className="text-sm font-semibold tracking-wide text-bpp-electric dark:text-bpp-cyan">
-                    {schoolProfile.nameEn}
-                  </p>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {schoolProfile.affiliation}
-                  </p>
+                  <div className="mt-4 flex items-center gap-4">
+                    <img
+                      src={schoolProfile.logoUrl}
+                      alt="ตราสัญลักษณ์โรงเรียนบ้านป่าไผ่"
+                      className="size-16 shrink-0 rounded-full bg-white p-0.5 object-contain shadow-sm ring-1 ring-bpp-gold/45"
+                    />
+                    <div>
+                      <h3 className="text-2xl font-bold text-bpp-navy dark:text-white">
+                        {schoolProfile.nameTh}
+                      </h3>
+                      <p className="text-sm font-semibold tracking-wide text-bpp-electric dark:text-bpp-cyan">
+                        {schoolProfile.nameEn}
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                        {schoolProfile.affiliation} · {schoolProfile.schoolGroup}
+                      </p>
+                    </div>
+                  </div>
 
                   <dl className="mt-6 grid grid-cols-1 gap-3.5 text-sm sm:grid-cols-2">
                     <div className="flex items-start gap-3 rounded-2xl border border-border/80 bg-secondary/45 p-3.5 sm:col-span-2">
@@ -317,7 +355,7 @@ export function AboutSection() {
             </div>
           </BlurFade>
 
-          {/* Card 3: Interactive Identity & Curriculum Tabs */}
+          {/* Card 3: Interactive Vision, History Timeline & Policy Tabs */}
           <BlurFade delay={0.22} inView className="md:col-span-6 lg:col-span-12">
             <MagicCard
               gradientFrom="#0D47A1"
@@ -329,10 +367,10 @@ export function AboutSection() {
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div>
                     <h3 className="text-lg font-bold text-bpp-navy sm:text-xl dark:text-white">
-                      อัตลักษณ์ หลักสูตร และข้อมูลเชิงนโยบาย
+                      วิสัยทัศน์ ประวัติสถานศึกษา และกรอบอัตลักษณ์
                     </h3>
                     <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-                      เลือกหัวข้อเพื่อดูข้อมูลที่ยืนยันแล้วและพื้นที่ข้อความสำหรับเชื่อมฐานข้อมูลโรงเรียน
+                      เลือกหัวข้อเพื่ออ่านวิสัยทัศน์ ประวัติความเป็นมาตั้งแต่ พ.ศ. 2512 และหลักสูตรโรงเรียน
                     </p>
                   </div>
 
@@ -387,11 +425,11 @@ export function AboutSection() {
                     {activeTab.isEditablePlaceholder ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-bpp-gold/15 px-3 py-1 text-[11px] font-semibold text-amber-700 dark:text-bpp-gold">
                         <FileEdit className="size-3" aria-hidden="true" />
-                        <span>ช่องข้อมูลรออัปเดตจาก Apps Script</span>
+                        <span>พื้นที่ข้อมูลรออัปเดต</span>
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 rounded-full border border-bpp-emerald/35 bg-bpp-emerald/15 px-3 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-                        ข้อมูลยืนยันแล้ว
+                        ข้อมูลทางการยืนยันแล้ว
                       </span>
                     )}
                   </div>
@@ -400,8 +438,34 @@ export function AboutSection() {
                     {activeTab.body}
                   </p>
 
+                  {activeTab.id === 'history' && (
+                    <ol className="relative mt-6 space-y-4 border-s-2 border-bpp-electric/35 ps-5 sm:ps-6">
+                      {schoolHistoryTimeline.map((milestone) => (
+                        <li key={milestone.year} className="relative">
+                          <span
+                            aria-hidden="true"
+                            className="absolute -start-[27px] top-1.5 size-3 rounded-full border-2 border-white bg-bpp-electric shadow-sm sm:-start-[31px] dark:border-[#08172E] dark:bg-bpp-cyan"
+                          />
+                          <div className="rounded-2xl border border-border/80 bg-card/85 p-4 shadow-xs">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="inline-flex rounded-full bg-bpp-royal/12 px-2.5 py-0.5 text-xs font-bold text-bpp-royal dark:bg-bpp-cyan/15 dark:text-bpp-cyan">
+                                {milestone.year}
+                              </span>
+                              <h5 className="text-sm font-bold text-bpp-navy dark:text-white">
+                                {milestone.title}
+                              </h5>
+                            </div>
+                            <p className="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                              {milestone.detail}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+
                   {activeTab.detailNote && (
-                    <p className="mt-3 text-xs text-muted-foreground">
+                    <p className="mt-4 text-xs text-muted-foreground">
                       {activeTab.detailNote}
                     </p>
                   )}
@@ -420,8 +484,146 @@ export function AboutSection() {
               </div>
             </MagicCard>
           </BlurFade>
+
+          {/* Card 4: Campus Gallery (6 Real School Photos) */}
+          <BlurFade
+            delay={0.28}
+            inView
+            className="md:col-span-6 lg:col-span-12"
+          >
+            <div
+              id="campus-gallery"
+              className="rounded-3xl border border-border bg-card/90 p-6 shadow-sm backdrop-blur-md sm:p-7"
+            >
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-bpp-royal to-bpp-electric text-white">
+                    <Camera className="size-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-bold text-bpp-navy sm:text-xl dark:text-white">
+                      ภาพอาคารและสถานที่โรงเรียนบ้านป่าไผ่
+                    </h3>
+                    <p className="text-xs text-muted-foreground sm:text-sm">
+                      ภาพถ่ายสถานที่จริงภายในบริเวณโรงเรียนทั้ง 6 จุด คลิกเพื่อขยายดูภาพขนาดเต็ม
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex w-fit items-center rounded-full border border-bpp-electric/30 bg-secondary px-3 py-1 text-xs font-semibold text-bpp-royal dark:text-bpp-cyan">
+                  ทั้งหมด {campusGallery.length} ภาพ
+                </span>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {campusGallery.map((photo, index) => (
+                  <MagicCard
+                    key={photo.id}
+                    gradientFrom="#0D47A1"
+                    gradientTo="#1E88E5"
+                    gradientColor="rgba(30, 136, 229, 0.08)"
+                    className="group overflow-hidden rounded-2xl border border-border bg-background/80 shadow-xs"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(index)}
+                      aria-label={`เปิดดูภาพขนาดเต็ม: ${photo.title}`}
+                      className="flex h-full w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-ring"
+                    >
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
+                        <img
+                          src={photo.imageUrl}
+                          alt={photo.title}
+                          loading="lazy"
+                          className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <span className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full bg-bpp-navy/70 text-white opacity-90 backdrop-blur-sm transition-transform group-hover:scale-110">
+                          <Maximize2 className="size-4" aria-hidden="true" />
+                        </span>
+                      </div>
+                      <div className="p-4">
+                        <h4 className="text-sm font-bold text-bpp-navy sm:text-base dark:text-white">
+                          {photo.title}
+                        </h4>
+                        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                          {photo.caption}
+                        </p>
+                      </div>
+                    </button>
+                  </MagicCard>
+                ))}
+              </div>
+            </div>
+          </BlurFade>
         </BentoGrid>
       </div>
+
+      {/* Campus Photo Lightbox Modal */}
+      {activePhoto && lightboxIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`ดูภาพขยาย: ${activePhoto.title}`}
+          onClick={() => setLightboxIndex(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-card shadow-2xl"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3.5">
+              <div className="min-w-0">
+                <h4 className="truncate text-base font-bold text-bpp-navy dark:text-white">
+                  {activePhoto.title}
+                </h4>
+                <p className="truncate text-xs text-muted-foreground">
+                  ภาพที่ {lightboxIndex + 1} จาก {campusGallery.length} · {activePhoto.caption}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                aria-label="ปิดหน้าต่างดูภาพขยาย"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-foreground transition-colors hover:bg-bpp-royal hover:text-white"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="relative bg-black">
+              <img
+                src={activePhoto.imageUrl}
+                alt={activePhoto.title}
+                className="max-h-[70vh] w-full object-contain"
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex(
+                    (lightboxIndex - 1 + campusGallery.length) %
+                      campusGallery.length
+                  )
+                }
+                aria-label="ดูภาพก่อนหน้า"
+                className="absolute top-1/2 left-3 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-bpp-royal"
+              >
+                <ChevronLeft className="size-5" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex((lightboxIndex + 1) % campusGallery.length)
+                }
+                aria-label="ดูภาพถัดไป"
+                className="absolute top-1/2 right-3 inline-flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-bpp-royal"
+              >
+                <ChevronRight className="size-5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

@@ -47,16 +47,23 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* School Identity & Address */}
           <div className="space-y-4 md:col-span-5">
-            <div>
-              <p className="text-xs font-semibold tracking-wider text-bpp-electric uppercase dark:text-bpp-cyan">
-                {schoolProfile.nameEn}
-              </p>
-              <h2 className="mt-1 text-xl font-bold text-bpp-navy dark:text-white">
-                {schoolProfile.nameTh}
-              </h2>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {schoolProfile.affiliation} · {schoolProfile.schoolGroup}
-              </p>
+            <div className="flex items-center gap-3.5">
+              <img
+                src={schoolProfile.logoUrl}
+                alt="ตราสัญลักษณ์โรงเรียนบ้านป่าไผ่"
+                className="size-12 shrink-0 rounded-full bg-white p-0.5 object-contain shadow-sm ring-1 ring-bpp-gold/45"
+              />
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-bpp-electric uppercase dark:text-bpp-cyan">
+                  {schoolProfile.nameEn}
+                </p>
+                <h2 className="mt-0.5 text-xl font-bold text-bpp-navy dark:text-white">
+                  {schoolProfile.nameTh}
+                </h2>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  {schoolProfile.affiliation} · {schoolProfile.schoolGroup}
+                </p>
+              </div>
             </div>
 
             <p className="flex items-start gap-2.5 text-sm leading-relaxed text-muted-foreground">

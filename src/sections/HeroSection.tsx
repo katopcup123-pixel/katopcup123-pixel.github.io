@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import {
   ArrowRight,
   Award,
@@ -18,8 +17,6 @@ import { SparklesText } from '@/components/ui/sparkles-text'
 import { schoolProfile, schoolStats } from '@/data/schoolData'
 import { cn } from '@/lib/utils'
 
-type SnapshotMode = 'homepage' | 'info'
-
 function scrollToSection(primaryId: string, fallbackId?: string) {
   const target =
     document.getElementById(primaryId) ??
@@ -30,12 +27,7 @@ function scrollToSection(primaryId: string, fallbackId?: string) {
 }
 
 export function HeroSection() {
-  const [snapshotMode, setSnapshotMode] = useState<SnapshotMode>('homepage')
-
-  const currentSnapshot =
-    snapshotMode === 'homepage'
-      ? schoolStats.homepageDefault
-      : schoolStats.infoPageDefault
+  const currentSnapshot = schoolStats.active
 
   const statItems = [
     {
@@ -67,7 +59,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative overflow-hidden bpp-hero-glow pt-12 pb-16 sm:pt-16 sm:pb-22 lg:pt-20 lg:pb-26"
+      className="relative overflow-hidden bpp-hero-glow pt-10 pb-16 sm:pt-14 sm:pb-22 lg:pt-16 lg:pb-26"
     >
       {/* Single ambient geometric backdrop */}
       <AnimatedGridPattern
@@ -96,12 +88,20 @@ export function HeroSection() {
             </div>
           </BlurFade>
 
-          {/* Main Display Headline */}
+          {/* Official School Crest & Main Display Headline */}
           <BlurFade delay={0.12} inView>
             <h1 className="sr-only">
               {schoolProfile.nameTh} ({schoolProfile.nameEn})
             </h1>
             <div className="mt-6 flex flex-col items-center">
+              <div className="mb-4 rounded-full bg-gradient-to-br from-bpp-gold/75 via-bpp-electric/45 to-bpp-royal/75 p-1 shadow-lg shadow-bpp-royal/20 ring-4 ring-white/55 dark:ring-bpp-cyan/20">
+                <img
+                  src={schoolProfile.logoUrl}
+                  alt="ตราสัญลักษณ์โรงเรียนบ้านป่าไผ่"
+                  className="size-20 rounded-full bg-white p-1 object-contain sm:size-24"
+                />
+              </div>
+
               <SparklesText
                 sparklesCount={8}
                 colors={{ first: '#1E88E5', second: '#FFB300' }}
@@ -119,7 +119,7 @@ export function HeroSection() {
             </div>
           </BlurFade>
 
-          {/* School Motto */}
+          {/* School Vision & Motto */}
           <BlurFade delay={0.18} inView>
             <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-bpp-royal/12 bg-card/75 px-5 py-3.5 shadow-sm backdrop-blur-md dark:border-bpp-cyan/20 dark:bg-card/60">
               <p className="text-xs font-semibold tracking-wider text-amber-600 uppercase dark:text-bpp-gold">
@@ -156,15 +156,56 @@ export function HeroSection() {
                 }}
                 className="glass-surface inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-bpp-navy transition-all hover:-translate-y-0.5 hover:border-bpp-electric/45 hover:text-bpp-royal focus-visible:outline-2 focus-visible:outline-ring sm:w-auto sm:text-base dark:text-white dark:hover:text-bpp-cyan"
               >
-                <span>ข้อมูลสถานศึกษา</span>
+                <span>ข้อมูลสถานศึกษาและภาพอาคาร</span>
               </a>
             </div>
           </BlurFade>
         </div>
 
-        {/* Live Stat Cards */}
-        <BlurFade delay={0.32} inView>
-          <div className="mx-auto mt-12 max-w-4xl sm:mt-14">
+        {/* Futuristic Campus Showcase Banner + Live Stat Cards */}
+        <BlurFade delay={0.3} inView>
+          <div className="mx-auto mt-10 max-w-5xl space-y-6 sm:mt-12">
+            <div className="glass-surface relative overflow-hidden rounded-3xl p-2 shadow-lg shadow-bpp-royal/15">
+              <BorderBeam
+                size={160}
+                duration={12}
+                colorFrom="#1E88E5"
+                colorTo="#FFB300"
+              />
+              <div className="relative overflow-hidden rounded-2xl">
+                <img
+                  src={schoolProfile.heroCampusImageUrl}
+                  alt="อาคารเรียนหลัก 2 ชั้นและลานหน้าเสาธง โรงเรียนบ้านป่าไผ่"
+                  className="h-56 w-full object-cover sm:h-72 lg:h-80"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-bpp-navy/80 via-bpp-navy/15 to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5 text-white sm:flex-row sm:items-end sm:justify-between sm:p-6">
+                  <div>
+                    <p className="text-xs font-semibold tracking-wider text-bpp-gold uppercase">
+                      บรรยากาศสถานศึกษาจริง · อำเภอปากช่อง จังหวัดนครราชสีมา
+                    </p>
+                    <p className="mt-1 text-base font-bold sm:text-lg">
+                      อาคารเรียนหลัก 2 ชั้น และลานกิจกรรมหน้าเสาธงโรงเรียนบ้านป่าไผ่
+                    </p>
+                  </div>
+                  <a
+                    href="#campus-gallery"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      scrollToSection('campus-gallery', 'about')
+                    }}
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/25"
+                  >
+                    <span>ชมภาพอาคารทั้งหมด 6 ภาพ</span>
+                    <ArrowRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               {statItems.map((item, idx) => {
                 const Icon = item.icon
@@ -209,50 +250,21 @@ export function HeroSection() {
               })}
             </div>
 
-            {/* Honest Snapshot Caption & Toggle */}
-            <div className="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card/70 px-4 py-3 text-xs text-muted-foreground backdrop-blur-md sm:flex-row">
-              <div className="flex items-start gap-2 text-left">
+            {/* Verified Info Strip */}
+            <div className="flex flex-col items-center justify-between gap-2 rounded-2xl border border-border/80 bg-card/70 px-4 py-3 text-xs text-muted-foreground backdrop-blur-md sm:flex-row">
+              <div className="flex items-center gap-2 text-left">
                 <Info
-                  className="mt-0.5 size-4 shrink-0 text-bpp-electric dark:text-bpp-cyan"
+                  className="size-4 shrink-0 text-bpp-electric dark:text-bpp-cyan"
                   aria-hidden="true"
                 />
                 <span>
-                  {currentSnapshot.sourceNote} · {schoolStats.lastVerifiedNote}
+                  ก่อตั้ง {schoolProfile.foundedYearTh} · เนื้อที่ {schoolProfile.landArea} ·{' '}
+                  {currentSnapshot.sourceNote}
                 </span>
               </div>
-
-              <div
-                role="group"
-                aria-label="เลือกชุดข้อมูลสถิติจากเว็บไซต์เดิม"
-                className="flex shrink-0 items-center gap-1 rounded-full border border-border bg-background/80 p-1"
-              >
-                <button
-                  type="button"
-                  onClick={() => setSnapshotMode('homepage')}
-                  aria-pressed={snapshotMode === 'homepage'}
-                  className={cn(
-                    'rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors',
-                    snapshotMode === 'homepage'
-                      ? 'bg-bpp-royal text-white'
-                      : 'text-muted-foreground hover:text-foreground'
-                  )}
-                >
-                  หน้าแรก (73/11/1)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSnapshotMode('info')}
-                  aria-pressed={snapshotMode === 'info'}
-                  className={cn(
-                    'rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors',
-                    snapshotMode === 'info'
-                      ? 'bg-bpp-royal text-white'
-                      : 'text-muted-foreground hover:text-foreground'
-                  )}
-                >
-                  หน้าข้อมูล (63/7/1)
-                </button>
-              </div>
+              <span className="shrink-0 font-medium text-bpp-royal dark:text-bpp-cyan">
+                สพป.นครราชสีมา เขต 4
+              </span>
             </div>
           </div>
         </BlurFade>

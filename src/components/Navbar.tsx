@@ -81,28 +81,11 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           onClick={(e) => handleAnchorClick(e, '#hero')}
           className="group flex min-w-0 items-center gap-3 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <span className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-bpp-royal via-bpp-electric to-bpp-cyan text-white shadow-sm shadow-bpp-royal/30 ring-1 ring-white/40 transition-transform duration-300 group-hover:scale-105">
-            <svg
-              viewBox="0 0 32 32"
-              className="size-6"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M16 3L26 7.5V15.5C26 21.8 21.7 26.9 16 29C10.3 26.9 6 21.8 6 15.5V7.5L16 3Z"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                fill="rgba(255,255,255,0.12)"
-              />
-              <path
-                d="M16 8V24M16 14C13.5 14 11.5 12.2 11.5 9.8C13.9 9.8 16 11.6 16 14ZM16 17.5C18.5 17.5 20.5 15.7 20.5 13.3C18.1 13.3 16 15.1 16 17.5Z"
-                stroke="#FFB300"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </span>
+          <img
+            src={schoolProfile.logoUrl}
+            alt="ตราสัญลักษณ์โรงเรียนบ้านป่าไผ่"
+            className="size-10 shrink-0 rounded-full bg-white/90 p-0.5 object-contain shadow-sm ring-1 ring-bpp-gold/45 transition-transform duration-300 group-hover:scale-105"
+          />
 
           <span className="flex min-w-0 flex-col">
             <span className="truncate text-sm font-bold tracking-tight text-bpp-navy sm:text-base dark:text-white">
