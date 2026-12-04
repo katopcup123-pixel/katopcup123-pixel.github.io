@@ -8,7 +8,10 @@ import {
   Layers,
   ShieldCheck,
 } from 'lucide-react'
+import { AuroraText } from '@/components/ui/aurora-text'
+import { BlurFade } from '@/components/ui/blur-fade'
 import { BorderBeam } from '@/components/ui/border-beam'
+import { ShineBorder } from '@/components/ui/shine-border'
 import { supervisionParts, supervisionSemester } from '@/data/schoolData'
 import { cn } from '@/lib/utils'
 
@@ -34,53 +37,68 @@ export function SupervisionPage() {
   return (
     <div className="space-y-6">
       {/* macOS Header Bar */}
-      <div className="glass-surface rounded-3xl p-5 sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 px-3 py-1 text-xs font-bold text-orange-600 dark:text-bpp-gold">
-              <ClipboardCheck className="size-3.5" aria-hidden="true" />
-              <span>macOS Folder Explorer · งานนิเทศการศึกษา</span>
-            </span>
-            <h1 className="mt-2 text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white">
-              {supervisionSemester}
-            </h1>
-            <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-              โครงสร้างโฟลเดอร์รายงานการนิเทศทั้ง 4 ตอน คลิกเลือกโฟลเดอร์เพื่อดูหัวข้อประเมิน
-            </p>
-          </div>
+      <BlurFade delay={0.03}>
+        <div className="glass-surface relative overflow-hidden rounded-3xl p-5 sm:p-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-500/15 px-3 py-1 text-xs font-bold text-orange-600 dark:text-bpp-gold">
+                <ClipboardCheck className="size-3.5" aria-hidden="true" />
+                <span>macOS Folder Explorer · งานนิเทศการศึกษา</span>
+              </span>
+              <h1 className="mt-2 text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white">
+                <AuroraText
+                  colors={['#FF9500', '#1E88E5', '#22C7F4', '#0D47A1']}
+                  className="py-0.5 leading-snug"
+                >
+                  {supervisionSemester}
+                </AuroraText>
+              </h1>
+              <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                โครงสร้างโฟลเดอร์รายงานการนิเทศทั้ง 4 ตอน คลิกเลือกโฟลเดอร์เพื่อดูหัวข้อประเมิน
+              </p>
+            </div>
 
-          <a
-            href={LEGACY_ASSESS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-bpp-electric/35 bg-secondary px-4 py-2 text-xs font-bold text-bpp-royal transition-colors hover:bg-bpp-royal hover:text-white dark:text-bpp-cyan"
-          >
-            <span>เปิดระบบนิเทศฉบับเต็ม (Apps Script)</span>
-            <ExternalLink className="size-3.5" aria-hidden="true" />
-          </a>
+            <a
+              href={LEGACY_ASSESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-bpp-electric/35 bg-secondary px-4 py-2 text-xs font-bold text-bpp-royal transition-colors hover:bg-bpp-royal hover:text-white dark:text-bpp-cyan"
+            >
+              <span>เปิดระบบนิเทศฉบับเต็ม (Apps Script)</span>
+              <ExternalLink className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
-      </div>
+      </BlurFade>
 
       {/* macOS Desktop 4-Folder Explorer Grid */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* Left: 4 macOS Folders */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-          {supervisionParts.map((part) => {
-            const isSelected = part.partNumber === selectedPartNumber
-            const fTheme = FOLDER_THEMES[part.partNumber] ?? FOLDER_THEMES[1]
-            return (
-              <button
-                key={part.id}
-                type="button"
-                onClick={() => setSelectedPartNumber(part.partNumber)}
-                aria-pressed={isSelected}
-                className={cn(
-                  'group flex items-center gap-3.5 rounded-2xl border p-4 text-left transition-all',
-                  isSelected
-                    ? 'border-bpp-electric bg-card shadow-lg ring-2 ring-bpp-electric/25'
-                    : 'border-border bg-card/75 hover:-translate-y-0.5 hover:bg-card'
-                )}
-              >
+      <BlurFade delay={0.08}>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Left: 4 macOS Folders */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            {supervisionParts.map((part) => {
+              const isSelected = part.partNumber === selectedPartNumber
+              const fTheme = FOLDER_THEMES[part.partNumber] ?? FOLDER_THEMES[1]
+              return (
+                <button
+                  key={part.id}
+                  type="button"
+                  onClick={() => setSelectedPartNumber(part.partNumber)}
+                  aria-pressed={isSelected}
+                  className={cn(
+                    'group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border p-4 text-left transition-all',
+                    isSelected
+                      ? 'border-bpp-electric bg-card shadow-lg ring-2 ring-bpp-electric/25'
+                      : 'border-border bg-card/75 hover:-translate-y-0.5 hover:bg-card'
+                  )}
+                >
+                  {isSelected && (
+                    <ShineBorder
+                      borderWidth={1.5}
+                      duration={10}
+                      shineColor={[fTheme.from, fTheme.to, '#FFB300']}
+                    />
+                  )}
                 <span
                   className="flex size-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-md transition-transform group-hover:scale-105"
                   style={{
@@ -179,6 +197,7 @@ export function SupervisionPage() {
           </p>
         </div>
       </div>
+      </BlurFade>
     </div>
   )
 }

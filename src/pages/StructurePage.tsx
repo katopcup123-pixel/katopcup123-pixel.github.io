@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import { CheckCircle2, Network, Search, Shield } from 'lucide-react'
+import { AuroraText } from '@/components/ui/aurora-text'
 import { BlurFade } from '@/components/ui/blur-fade'
 import { MagicCard } from '@/components/ui/magic-card'
+import { ShineBorder } from '@/components/ui/shine-border'
 import { adminGroups, schoolProfile, type AdminGroup } from '@/data/schoolData'
 import { cn } from '@/lib/utils'
 
@@ -32,118 +34,131 @@ export function StructurePage() {
   return (
     <div className="space-y-6">
       {/* Top Executive Org Hierarchy */}
-      <div className="glass-surface rounded-3xl p-5 sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#6C5CE7]/15 px-3 py-1 text-xs font-bold text-[#6C5CE7] dark:text-indigo-300">
-              <Network className="size-3.5" aria-hidden="true" />
-              <span>โครงสร้างการบริหารสถานศึกษา</span>
-            </span>
-            <h1 className="mt-2 text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white">
-              โครงสร้างการบริหารงาน 4 กลุ่มงาน
-            </h1>
-            <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-              แบ่งขอบข่ายภารกิจสอดคล้องกับสถานศึกษาขั้นพื้นฐาน รวม 59 งาน
-            </p>
-          </div>
-
-          <div className="relative w-full lg:w-72">
-            <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="ค้นหางานในกลุ่มบริหาร..."
-              aria-label="ค้นหารายการงานในโครงสร้างการบริหาร"
-              className="w-full rounded-full border border-border bg-card py-2 pr-4 pl-10 text-sm text-foreground outline-none focus:border-bpp-electric focus:ring-2 focus:ring-bpp-electric/25"
-            />
-          </div>
-        </div>
-
-        {/* Visual Hierarchy Bar */}
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="flex items-center gap-3 rounded-2xl border border-bpp-gold/40 bg-gradient-to-r from-bpp-royal/10 to-bpp-gold/10 p-4">
-            <img
-              src={schoolProfile.logoUrl}
-              alt="ตราโรงเรียน"
-              className="size-11 shrink-0 rounded-full bg-white p-0.5 object-contain"
-            />
+      <BlurFade delay={0.03}>
+        <div className="glass-surface rounded-3xl p-5 sm:p-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <p className="text-[11px] font-bold text-amber-700 dark:text-bpp-gold">
-                {schoolProfile.director.position}
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#6C5CE7]/15 px-3 py-1 text-xs font-bold text-[#6C5CE7] dark:text-indigo-300">
+                <Network className="size-3.5" aria-hidden="true" />
+                <span>โครงสร้างการบริหารสถานศึกษา</span>
+              </span>
+              <h1 className="mt-2 text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white">
+                โครงสร้างการบริหารงาน{' '}
+                <AuroraText
+                  colors={['#6C5CE7', '#1E88E5', '#22C7F4', '#2E9F54']}
+                  className="py-0.5 leading-snug"
+                >
+                  4 กลุ่มงาน
+                </AuroraText>
+              </h1>
+              <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                แบ่งขอบข่ายภารกิจสอดคล้องกับสถานศึกษาขั้นพื้นฐาน รวม 59 งาน
               </p>
-              <p className="text-base font-extrabold text-bpp-navy dark:text-white">
-                {schoolProfile.director.name}
-              </p>
+            </div>
+
+            <div className="relative w-full lg:w-72">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="ค้นหางานในกลุ่มบริหาร..."
+                aria-label="ค้นหารายการงานในโครงสร้างการบริหาร"
+                className="w-full rounded-full border border-border bg-card py-2 pr-4 pl-10 text-sm text-foreground outline-none focus:border-bpp-electric focus:ring-2 focus:ring-bpp-electric/25"
+              />
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-2xl border border-border bg-secondary/45 p-4">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-bpp-royal text-white">
-              <Shield className="size-5" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-[11px] font-bold text-bpp-electric dark:text-bpp-cyan">
-                ที่ปรึกษาและกำกับนโยบาย
-              </p>
-              <p className="text-base font-extrabold text-bpp-navy dark:text-white">
-                คณะกรรมการสถานศึกษาขั้นพื้นฐาน
-              </p>
+          {/* Visual Hierarchy Bar */}
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="relative flex items-center gap-3 overflow-hidden rounded-2xl border border-bpp-gold/40 bg-gradient-to-r from-bpp-royal/10 to-bpp-gold/10 p-4">
+              <ShineBorder
+                borderWidth={1.5}
+                duration={12}
+                shineColor={['#FFB300', '#1E88E5', '#6C5CE7']}
+              />
+              <img
+                src={schoolProfile.logoUrl}
+                alt="ตราโรงเรียน"
+                className="size-11 shrink-0 rounded-full bg-white p-0.5 object-contain"
+              />
+              <div>
+                <p className="text-[11px] font-bold text-amber-700 dark:text-bpp-gold">
+                  {schoolProfile.director.position}
+                </p>
+                <p className="text-base font-extrabold text-bpp-navy dark:text-white">
+                  {schoolProfile.director.name}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3 rounded-2xl border border-border bg-secondary/45 p-4">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-bpp-royal text-white">
+                <Shield className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-[11px] font-bold text-bpp-electric dark:text-bpp-cyan">
+                  ที่ปรึกษาและกำกับนโยบาย
+                </p>
+                <p className="text-base font-extrabold text-bpp-navy dark:text-white">
+                  คณะกรรมการสถานศึกษาขั้นพื้นฐาน
+                </p>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Group Selector Tabs */}
-        <div
-          role="tablist"
-          aria-label="เลือกกลุ่มบริหาร"
-          className="mt-5 flex flex-wrap gap-2"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedGroupId === 'all'}
-            onClick={() => setSelectedGroupId('all')}
-            className={cn(
-              'rounded-full border px-4 py-1.5 text-xs font-bold transition-all',
-              selectedGroupId === 'all'
-                ? 'border-bpp-royal bg-bpp-royal text-white shadow-sm'
-                : 'border-border bg-card text-bpp-navy hover:bg-secondary dark:text-slate-100'
-            )}
+          {/* Group Selector Tabs */}
+          <div
+            role="tablist"
+            aria-label="เลือกกลุ่มบริหาร"
+            className="mt-5 flex flex-wrap gap-2"
           >
-            แสดงทั้งหมด 4 กลุ่ม (59 งาน)
-          </button>
-          {adminGroups.map((group) => {
-            const isSelected = selectedGroupId === group.id
-            const color = GROUP_COLORS[group.id]
-            return (
-              <button
-                key={group.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setSelectedGroupId(group.id)}
-                className={cn(
-                  'rounded-full border px-4 py-1.5 text-xs font-bold transition-all',
-                  isSelected
-                    ? 'border-transparent text-white shadow-sm'
-                    : 'border-border bg-card text-bpp-navy hover:bg-secondary dark:text-slate-100'
-                )}
-                style={
-                  isSelected
-                    ? { background: `linear-gradient(135deg, ${color}, #0D47A1)` }
-                    : undefined
-                }
-              >
-                {group.name} ({group.dutyCount})
-              </button>
-            )
-          })}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedGroupId === 'all'}
+              onClick={() => setSelectedGroupId('all')}
+              className={cn(
+                'rounded-full border px-4 py-1.5 text-xs font-bold transition-all',
+                selectedGroupId === 'all'
+                  ? 'border-bpp-royal bg-bpp-royal text-white shadow-sm'
+                  : 'border-border bg-card text-bpp-navy hover:bg-secondary dark:text-slate-100'
+              )}
+            >
+              แสดงทั้งหมด 4 กลุ่ม (59 งาน)
+            </button>
+            {adminGroups.map((group) => {
+              const isSelected = selectedGroupId === group.id
+              const color = GROUP_COLORS[group.id]
+              return (
+                <button
+                  key={group.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedGroupId(group.id)}
+                  className={cn(
+                    'rounded-full border px-4 py-1.5 text-xs font-bold transition-all',
+                    isSelected
+                      ? 'border-transparent text-white shadow-sm'
+                      : 'border-border bg-card text-bpp-navy hover:bg-secondary dark:text-slate-100'
+                  )}
+                  style={
+                    isSelected
+                      ? { background: `linear-gradient(135deg, ${color}, #0D47A1)` }
+                      : undefined
+                  }
+                >
+                  {group.name} ({group.dutyCount})
+                </button>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      </BlurFade>
 
       {/* Admin Group Cards */}
       <div

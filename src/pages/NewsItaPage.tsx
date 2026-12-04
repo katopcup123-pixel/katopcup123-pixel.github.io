@@ -2,8 +2,11 @@ import { useEffect, useState } from 'react'
 import {
   Calendar,
   ExternalLink,
+  Eye,
+  EyeOff,
   FolderOpen,
   Megaphone,
+  PlaySquare,
   ShieldCheck,
   Sparkles,
   X,
@@ -11,17 +14,21 @@ import {
 import { BlurFade } from '@/components/ui/blur-fade'
 import { MagicCard } from '@/components/ui/magic-card'
 import { Marquee } from '@/components/ui/marquee'
-import { ShimmerButton } from '@/components/ui/shimmer-button'
+import { RainbowButton } from '@/components/ui/rainbow-button'
+import { ShineBorder } from '@/components/ui/shine-border'
+import { SparklesText } from '@/components/ui/sparkles-text'
 import {
   announcements,
   itaOnline2025,
+  publicRelationsUrl,
   schoolProfile,
+  schoolYoutubeVideos,
   type AnnouncementItem,
 } from '@/data/schoolData'
 import type { PageId } from '@/lib/router'
 import { cn } from '@/lib/utils'
 
-type NewsTabMode = 'news' | 'ita'
+type NewsTabMode = 'news' | 'youtube' | 'ita'
 type NewsCategory = 'ทั้งหมด' | AnnouncementItem['category']
 
 const CATEGORIES: NewsCategory[] = [
@@ -38,6 +45,7 @@ export interface NewsItaPageProps {
 
 export function NewsItaPage({ onNavigate }: NewsItaPageProps) {
   const [mode, setMode] = useState<NewsTabMode>('news')
+  const [showPrIframe, setShowPrIframe] = useState<boolean>(true)
   const [selectedCategory, setSelectedCategory] =
     useState<NewsCategory>('ทั้งหมด')
   const [selectedAnnouncement, setSelectedAnnouncement] =
@@ -64,26 +72,32 @@ export function NewsItaPage({ onNavigate }: NewsItaPageProps) {
 
   return (
     <div className="space-y-6">
-      {/* Header + 2-Mode Switcher */}
+      {/* Header + 3-Tab Switcher */}
       <div className="glass-surface rounded-3xl p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2994A]/15 px-3 py-1 text-xs font-bold text-amber-700 dark:text-bpp-gold">
               <Megaphone className="size-3.5" aria-hidden="true" />
-              <span>ศูนย์สื่อสารองค์กรและความโปร่งใส</span>
+              <span>ศูนย์สื่อสารองค์กร วิดีโอ และความโปร่งใส</span>
             </span>
-            <h1 className="mt-2 text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white">
-              ประชาสัมพันธ์โรงเรียน &amp; ITA Online 2025
+            <h1 className="mt-2">
+              <SparklesText
+                sparklesCount={6}
+                colors={{ first: '#FFB300', second: '#1E88E5' }}
+                className="text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white"
+              >
+                ประชาสัมพันธ์ · YouTube · ITA Online 2025
+              </SparklesText>
             </h1>
             <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-              สลับดูข่าวสารกิจกรรมของโรงเรียน หรือเข้าถึงข้อมูลเปิดเผยสาธารณะ OIT ครบทั้ง 6 หมวด 19 หน้า
+              ติดตามข่าวสารจากระบบประชาสัมพันธ์โรงเรียน วิดีโอ YouTube และข้อมูล OIT ครบ 6 หมวด 19 หน้า
             </p>
           </div>
 
           <div
             role="tablist"
-            aria-label="เลือกระหว่างข่าวประชาสัมพันธ์และ ITA Online 2025"
-            className="inline-flex w-fit rounded-full border border-border bg-secondary/70 p-1"
+            aria-label="เลือกหมวดประชาสัมพันธ์ YouTube หรือ ITA Online 2025"
+            className="flex flex-wrap gap-1.5 rounded-2xl border border-border bg-secondary/70 p-1.5 sm:inline-flex sm:w-fit sm:rounded-full"
           >
             <button
               type="button"
@@ -91,37 +105,108 @@ export function NewsItaPage({ onNavigate }: NewsItaPageProps) {
               aria-selected={mode === 'news'}
               onClick={() => setMode('news')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all',
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition-all',
                 mode === 'news'
                   ? 'bg-gradient-to-r from-bpp-royal to-bpp-electric text-white shadow-sm'
                   : 'text-bpp-navy dark:text-slate-200'
               )}
             >
               <Megaphone className="size-3.5" aria-hidden="true" />
-              <span>ประชาสัมพันธ์และกิจกรรม</span>
+              <span>ระบบประชาสัมพันธ์และข่าวสาร</span>
             </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === 'youtube'}
+              onClick={() => setMode('youtube')}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition-all',
+                mode === 'youtube'
+                  ? 'bg-gradient-to-r from-red-600 to-rose-500 text-white shadow-sm'
+                  : 'text-bpp-navy dark:text-slate-200'
+              )}
+            >
+              <PlaySquare className="size-3.5" aria-hidden="true" />
+              <span>YouTube โรงเรียน (3 คลิป)</span>
+            </button>
+
             <button
               type="button"
               role="tab"
               aria-selected={mode === 'ita'}
               onClick={() => setMode('ita')}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-all',
+                'inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition-all',
                 mode === 'ita'
                   ? 'bg-gradient-to-r from-amber-500 to-bpp-gold text-[#0E2D52] shadow-sm'
                   : 'text-bpp-navy dark:text-slate-200'
               )}
             >
               <ShieldCheck className="size-3.5" aria-hidden="true" />
-              <span>ITA Online 2025 (19 หน้า)</span>
+              <span>ITA Online 2025 (6 หมวด 19 หน้า)</span>
             </button>
           </div>
         </div>
       </div>
 
-      {mode === 'news' ? (
+      {/* Tab 1: ระบบประชาสัมพันธ์และข่าวสาร */}
+      {mode === 'news' && (
         <div className="space-y-5">
-          {/* Running Announcement Strip */}
+          {/* Live PR System Iframe */}
+          <section className="glass-surface overflow-hidden rounded-2xl p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="text-sm font-extrabold text-bpp-navy sm:text-base dark:text-white">
+                  ระบบประชาสัมพันธ์โรงเรียนแบบเรียลไทม์
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  เชื่อมต่อโดยตรงกับฐานข้อมูลประชาสัมพันธ์ของโรงเรียนบ้านป่าไผ่
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowPrIframe((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-bold text-bpp-navy hover:bg-secondary dark:text-white"
+                >
+                  {showPrIframe ? (
+                    <>
+                      <EyeOff className="size-3.5" aria-hidden="true" />
+                      <span>ซ่อนหน้าต่าง</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="size-3.5" aria-hidden="true" />
+                      <span>แสดงหน้าต่าง</span>
+                    </>
+                  )}
+                </button>
+                <a
+                  href={publicRelationsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-bpp-royal px-3.5 py-1.5 text-xs font-bold text-white hover:bg-bpp-electric"
+                >
+                  <span>เปิดเต็มหน้า</span>
+                  <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            {showPrIframe && (
+              <div className="mt-4 overflow-hidden rounded-xl border border-border bg-white shadow-inner">
+                <iframe
+                  src={publicRelationsUrl}
+                  title="ระบบประชาสัมพันธ์โรงเรียนบ้านป่าไผ่"
+                  loading="lazy"
+                  className="h-[380px] w-full border-0"
+                />
+              </div>
+            )}
+          </section>
+
+          {/* Marquee Highlight Strip */}
           <div className="glass-surface overflow-hidden rounded-2xl py-2.5">
             <Marquee pauseOnHover className="[--duration:28s] [--gap:1.5rem]">
               {announcements.map((item) => (
@@ -141,7 +226,7 @@ export function NewsItaPage({ onNavigate }: NewsItaPageProps) {
             </Marquee>
           </div>
 
-          {/* Category Filter + Facebook Banner */}
+          {/* Category Filter + Facebook Link */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-1.5">
               {CATEGORIES.map((cat) => (
@@ -227,11 +312,61 @@ export function NewsItaPage({ onNavigate }: NewsItaPageProps) {
             ))}
           </div>
         </div>
-      ) : (
+      )}
+
+      {/* Tab 2: YouTube โรงเรียน (3 คลิป) */}
+      {mode === 'youtube' && (
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {schoolYoutubeVideos.map((video, idx) => (
+            <BlurFade key={video.id} delay={0.05 * idx}>
+              <div className="glass-surface flex h-full flex-col overflow-hidden rounded-3xl shadow-sm">
+                <div className="aspect-video w-full bg-black">
+                  <iframe
+                    src={video.embedUrl}
+                    title={video.title}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="size-full border-0"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col justify-between gap-3 p-5">
+                  <div>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-red-500/12 px-2.5 py-0.5 text-[11px] font-bold text-red-600 dark:text-red-400">
+                      <PlaySquare className="size-3" aria-hidden="true" />
+                      <span>คลิปที่ {idx + 1}</span>
+                    </span>
+                    <h2 className="mt-2 text-base font-extrabold text-bpp-navy dark:text-white">
+                      {video.title}
+                    </h2>
+                  </div>
+
+                  <a
+                    href={video.watchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full bg-red-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-red-700"
+                  >
+                    <span>เปิดรับชมบน YouTube</span>
+                    <ExternalLink className="size-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </BlurFade>
+          ))}
+        </div>
+      )}
+
+      {/* Tab 3: ITA Online 2025 (6 หมวด 19 หน้า) */}
+      {mode === 'ita' && (
         <div className="space-y-5">
-          {/* Main ITA Banner CTA */}
-          <div className="glass-surface flex flex-col items-start justify-between gap-4 rounded-3xl border-bpp-gold/40 bg-gradient-to-r from-bpp-royal/10 via-card to-bpp-gold/15 p-5 sm:flex-row sm:items-center sm:p-6">
-            <div>
+          <div className="glass-surface relative flex flex-col items-start justify-between gap-4 overflow-hidden rounded-3xl bg-gradient-to-r from-bpp-royal/10 via-card to-bpp-gold/15 p-5 sm:flex-row sm:items-center sm:p-6">
+            <ShineBorder
+              borderWidth={2}
+              duration={12}
+              shineColor={['#FFB300', '#1E88E5', '#90CAF9']}
+            />
+            <div className="relative z-10">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-bpp-gold/25 px-3 py-0.5 text-xs font-bold text-amber-800 dark:text-bpp-gold">
                 <ShieldCheck className="size-3.5" aria-hidden="true" />
                 <span>ประจำปีงบประมาณ พ.ศ. {itaOnline2025.fiscalYearTh}</span>
@@ -240,31 +375,22 @@ export function NewsItaPage({ onNavigate }: NewsItaPageProps) {
                 {itaOnline2025.mainPageTitle}
               </h2>
               <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-                แบบตรวจการเปิดเผยข้อมูลสาธารณะ OIT ครบทั้ง 6 หมวดใหญ่ {itaOnline2025.totalPages} หน้าย่อย
+                แบบตรวจการเปิดเผยข้อมูลสาธารณะ OIT ครบทั้ง 6 หมวดใหญ่ {itaOnline2025.totalPages} หน้า (หน้าหลัก 1 + หมวดย่อย 18 หน้า)
               </p>
             </div>
 
-            <a
-              href={itaOnline2025.mainPageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0"
-            >
-              <ShimmerButton
-                type="button"
-                shimmerColor="#FFB300"
-                background="linear-gradient(135deg, #0D47A1 0%, #1E88E5 100%)"
-                className="px-5 py-2.5 text-xs font-bold sm:text-sm"
+            <RainbowButton asChild size="lg" className="relative z-10 shrink-0 rounded-full font-bold">
+              <a
+                href={itaOnline2025.mainPageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <span className="flex items-center gap-2">
-                  <span>เปิดเว็บไซต์ ITA Online 2025</span>
-                  <ExternalLink className="size-3.5" aria-hidden="true" />
-                </span>
-              </ShimmerButton>
-            </a>
+                <span>เปิดเว็บไซต์ ITA Online 2025</span>
+                <ExternalLink className="size-3.5" aria-hidden="true" />
+              </a>
+            </RainbowButton>
           </div>
 
-          {/* 6 Category Pills */}
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             <div className="space-y-2 lg:col-span-5">
               {itaOnline2025.categories.map((cat) => {
@@ -311,7 +437,6 @@ export function NewsItaPage({ onNavigate }: NewsItaPageProps) {
               })}
             </div>
 
-            {/* Active ITA Subpages */}
             <div className="glass-surface rounded-3xl p-5 lg:col-span-7">
               <div className="flex items-center gap-2.5 border-b border-border/80 pb-3">
                 <FolderOpen
@@ -417,7 +542,7 @@ export function NewsItaPage({ onNavigate }: NewsItaPageProps) {
                     className="inline-flex items-center gap-1.5 rounded-full bg-bpp-royal px-4 py-2 text-xs font-bold text-white"
                   >
                     <span>เปิดลิงก์ที่เกี่ยวข้อง</span>
-                    <ExternalLink className="size-3.5" />
+                    <ExternalLink className="size-3.5" aria-hidden="true" />
                   </a>
                 )}
             </div>

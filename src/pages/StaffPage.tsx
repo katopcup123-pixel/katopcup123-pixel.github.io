@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
 import { GraduationCap, Search, UserCheck, Users } from 'lucide-react'
+import { AuroraText } from '@/components/ui/aurora-text'
 import { BlurFade } from '@/components/ui/blur-fade'
 import { MagicCard } from '@/components/ui/magic-card'
+import { ShineBorder } from '@/components/ui/shine-border'
 import { learningAreas, schoolProfile, schoolStats } from '@/data/schoolData'
 
 const SUBJECT_ACCENTS = [
@@ -34,41 +36,54 @@ export function StaffPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="glass-surface rounded-3xl p-5 sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-bpp-emerald/15 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-              <Users className="size-3.5" aria-hidden="true" />
-              <span>บุคลากรและกลุ่มสาระการเรียนรู้</span>
-            </span>
-            <h1 className="mt-2 text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white">
-              คณะครูและผู้รับผิดชอบ 10 กลุ่มสาระการเรียนรู้
-            </h1>
-            <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-              ผู้บริหาร {schoolStats.active.executives} คน · ครูและบุคลากร{' '}
-              {schoolStats.active.teachersAndStaff} คน · ผู้บริหารสถานศึกษา:{' '}
-              {schoolProfile.director.name}
-            </p>
-          </div>
+      <BlurFade delay={0.03}>
+        <div className="glass-surface relative overflow-hidden rounded-3xl p-5 sm:p-6">
+          <ShineBorder
+            borderWidth={1.5}
+            duration={12}
+            shineColor={['#36A852', '#1E88E5', '#22C7F4']}
+          />
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-bpp-emerald/15 px-3 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                <Users className="size-3.5" aria-hidden="true" />
+                <span>บุคลากรและกลุ่มสาระการเรียนรู้</span>
+              </span>
+              <h1 className="mt-2 text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white">
+                คณะครูและผู้รับผิดชอบ{' '}
+                <AuroraText
+                  colors={['#1E88E5', '#22C7F4', '#36A852', '#0EA5E9']}
+                  className="py-0.5 leading-snug"
+                >
+                  10 กลุ่มสาระการเรียนรู้
+                </AuroraText>
+              </h1>
+              <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                ผู้บริหาร {schoolStats.active.executives} คน · ครูและบุคลากร{' '}
+                {schoolStats.active.teachersAndStaff} คน · ผู้บริหารสถานศึกษา:{' '}
+                {schoolProfile.director.name}
+              </p>
+            </div>
 
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative w-full sm:w-72">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="ค้นหากลุ่มสาระ หรือชื่อคุณครู..."
-                aria-label="ค้นหากลุ่มสาระการเรียนรู้หรือชื่อครู"
-                className="w-full rounded-full border border-border bg-card py-2 pr-4 pl-10 text-sm text-foreground outline-none focus:border-bpp-electric focus:ring-2 focus:ring-bpp-electric/25"
-              />
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+              <div className="relative w-full sm:w-72">
+                <Search
+                  className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="ค้นหากลุ่มสาระ หรือชื่อคุณครู..."
+                  aria-label="ค้นหากลุ่มสาระการเรียนรู้หรือชื่อครู"
+                  className="w-full rounded-full border border-border bg-card py-2 pr-4 pl-10 text-sm text-foreground outline-none focus:border-bpp-electric focus:ring-2 focus:ring-bpp-electric/25"
+                />
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </BlurFade>
 
       {/* Subject Grid */}
       {filteredAreas.length === 0 ? (

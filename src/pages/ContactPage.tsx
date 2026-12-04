@@ -10,8 +10,11 @@ import {
   UserCheck,
   Wrench,
 } from 'lucide-react'
+import { AuroraText } from '@/components/ui/aurora-text'
+import { BlurFade } from '@/components/ui/blur-fade'
 import { BorderBeam } from '@/components/ui/border-beam'
 import { MagicCard } from '@/components/ui/magic-card'
+import { ShineBorder } from '@/components/ui/shine-border'
 import { faqKnowledgeBase, schoolProfile } from '@/data/schoolData'
 
 interface ChatMessage {
@@ -83,28 +86,42 @@ export function ContactPage() {
 
   return (
     <div className="space-y-6">
-      <div className="glass-surface rounded-3xl p-5 sm:p-6">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2BB3B8]/15 px-3 py-1 text-xs font-bold text-teal-700 dark:text-teal-300">
-          <MapPin className="size-3.5" aria-hidden="true" />
-          <span>ช่องทางติดต่อและแผนที่</span>
-        </span>
-        <h1 className="mt-2 text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white">
-          ติดต่อสอบถามโรงเรียนบ้านป่าไผ่
-        </h1>
-        <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
-          {schoolProfile.affiliation} · {schoolProfile.address}
-        </p>
-      </div>
+      <BlurFade delay={0.03}>
+        <div className="glass-surface rounded-3xl p-5 sm:p-6">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2BB3B8]/15 px-3 py-1 text-xs font-bold text-teal-700 dark:text-teal-300">
+            <MapPin className="size-3.5" aria-hidden="true" />
+            <span>ช่องทางติดต่อและแผนที่</span>
+          </span>
+          <h1 className="mt-2 text-2xl font-extrabold text-bpp-navy sm:text-3xl dark:text-white">
+            ติดต่อสอบถาม{' '}
+            <AuroraText
+              colors={['#1E88E5', '#2BB3B8', '#22C7F4', '#0EA5E9']}
+              className="py-0.5 leading-snug"
+            >
+              โรงเรียนบ้านป่าไผ่
+            </AuroraText>
+          </h1>
+          <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+            {schoolProfile.affiliation} · {schoolProfile.address}
+          </p>
+        </div>
+      </BlurFade>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* Left: Contact Cards & Map */}
-        <div className="space-y-4 lg:col-span-7">
-          <MagicCard
-            gradientFrom="#1E88E5"
-            gradientTo="#2BB3B8"
-            gradientColor="rgba(30, 136, 229, 0.08)"
-            className="rounded-3xl border border-border bg-card shadow-xs"
-          >
+      <BlurFade delay={0.08}>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          {/* Left: Contact Cards & Map */}
+          <div className="space-y-4 lg:col-span-7">
+            <MagicCard
+              gradientFrom="#1E88E5"
+              gradientTo="#2BB3B8"
+              gradientColor="rgba(30, 136, 229, 0.08)"
+              className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-xs"
+            >
+              <ShineBorder
+                borderWidth={1.5}
+                duration={12}
+                shineColor={['#1E88E5', '#2BB3B8', '#FFB300']}
+              />
             <div className="space-y-4 p-5 sm:p-6">
               <div className="flex items-start gap-3">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-bpp-royal text-white">
@@ -307,6 +324,7 @@ export function ContactPage() {
           </form>
         </div>
       </div>
+      </BlurFade>
     </div>
   )
 }

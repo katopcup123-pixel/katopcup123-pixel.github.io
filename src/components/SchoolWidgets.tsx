@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { CalendarDays, Clock, Phone } from 'lucide-react'
-import { BorderBeam } from '@/components/ui/border-beam'
+import { Meteors } from '@/components/ui/meteors'
+import { ShineBorder } from '@/components/ui/shine-border'
 import { schoolProfile } from '@/data/schoolData'
 import { cn } from '@/lib/utils'
 
@@ -44,6 +45,17 @@ export function ThaiClockWidget({ className }: { className?: string }) {
         className
       )}
     >
+      <Meteors
+        number={10}
+        className="bg-sky-100/80 shadow-[0_0_6px_1px_rgba(255,255,255,0.4)]"
+      />
+      {/* Orbiting light ring */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-12 -right-12 size-40 rounded-full border border-white/20 motion-safe:animate-[spin_14s_linear_infinite]"
+      >
+        <span className="absolute -top-1 left-1/2 size-2.5 -translate-x-1/2 rounded-full bg-bpp-gold shadow-[0_0_10px_2px_rgba(255,179,0,0.85)]" />
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-10 -right-10 size-32 rounded-full bg-white/15 blur-2xl"
@@ -146,11 +158,10 @@ export function DirectorCard({ className }: { className?: string }) {
         className
       )}
     >
-      <BorderBeam
-        size={110}
+      <ShineBorder
+        borderWidth={2}
         duration={10}
-        colorFrom="#FFB300"
-        colorTo="#1E88E5"
+        shineColor={['#FFB300', '#1E88E5', '#90CAF9']}
       />
       <div className="flex items-start gap-3.5">
         <div className="relative shrink-0">

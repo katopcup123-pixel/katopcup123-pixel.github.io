@@ -16,8 +16,10 @@ import {
   UserCheck,
   X,
 } from 'lucide-react'
+import { AuroraText } from '@/components/ui/aurora-text'
 import { BlurFade } from '@/components/ui/blur-fade'
 import { MagicCard } from '@/components/ui/magic-card'
+import { ShineBorder } from '@/components/ui/shine-border'
 import {
   DirectorCard,
   ThaiCalendarWidget,
@@ -133,50 +135,57 @@ export function AboutPage() {
   return (
     <div className="space-y-6">
       {/* Compact Sky-Glass Banner */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/60 shadow-lg dark:border-bpp-cyan/20">
-        <img
-          src="./images/campus-sign.jpg"
-          alt="ป้ายหน้าโรงเรียนบ้านป่าไผ่"
-          className="absolute inset-0 size-full object-cover"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#06275B]/90 via-[#0D47A1]/78 to-[#1E88E5]/65"
-        />
-        <div className="relative z-10 flex flex-col items-start justify-between gap-4 px-6 py-7 text-white sm:flex-row sm:items-center">
-          <div className="flex items-center gap-4">
-            <img
-              src={schoolProfile.logoUrl}
-              alt="ตราสัญลักษณ์โรงเรียนบ้านป่าไผ่"
-              className="size-14 shrink-0 rounded-full bg-white p-0.5 object-contain shadow-md sm:size-16"
-            />
-            <div>
-              <span className="inline-flex rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold text-bpp-gold">
-                ก่อตั้ง {schoolProfile.foundedYearTh} · เนื้อที่{' '}
-                {schoolProfile.landArea}
+      <BlurFade delay={0.02}>
+        <div className="relative overflow-hidden rounded-3xl border border-white/60 shadow-lg dark:border-bpp-cyan/20">
+          <img
+            src="./images/campus-sign.jpg"
+            alt="ป้ายหน้าโรงเรียนบ้านป่าไผ่"
+            className="absolute inset-0 size-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#06275B]/90 via-[#0D47A1]/78 to-[#1E88E5]/65"
+          />
+          <div className="relative z-10 flex flex-col items-start justify-between gap-4 px-6 py-7 text-white sm:flex-row sm:items-center">
+            <div className="flex items-center gap-4">
+              <img
+                src={schoolProfile.logoUrl}
+                alt="ตราสัญลักษณ์โรงเรียนบ้านป่าไผ่"
+                className="size-14 shrink-0 rounded-full bg-white p-0.5 object-contain shadow-md sm:size-16"
+              />
+              <div>
+                <span className="inline-flex rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-bold text-bpp-gold">
+                  ก่อตั้ง {schoolProfile.foundedYearTh} · เนื้อที่{' '}
+                  {schoolProfile.landArea}
+                </span>
+                <h1 className="mt-1.5 text-2xl font-extrabold sm:text-3xl">
+                  <AuroraText
+                    colors={['#90CAF9', '#FFFFFF', '#FFE019', '#22C7F4']}
+                    className="py-0.5 leading-snug"
+                  >
+                    ข้อมูลสถานศึกษา
+                  </AuroraText>
+                </h1>
+                <p className="text-xs text-sky-100 sm:text-sm">
+                  {schoolProfile.nameTh} · {schoolProfile.affiliation}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 text-xs font-bold">
+              <span className="rounded-full bg-white/15 px-3.5 py-1.5 backdrop-blur-md">
+                นักเรียน {schoolStats.active.students} คน
               </span>
-              <h1 className="mt-1.5 text-2xl font-extrabold sm:text-3xl">
-                ข้อมูลสถานศึกษา
-              </h1>
-              <p className="text-xs text-sky-100 sm:text-sm">
-                {schoolProfile.nameTh} · {schoolProfile.affiliation}
-              </p>
+              <span className="rounded-full bg-white/15 px-3.5 py-1.5 backdrop-blur-md">
+                ครูและบุคลากร {schoolStats.active.teachersAndStaff} คน
+              </span>
+              <span className="rounded-full bg-bpp-gold px-3.5 py-1.5 text-[#0E2D52]">
+                ผู้บริหาร {schoolStats.active.executives} คน
+              </span>
             </div>
           </div>
-
-          <div className="flex flex-wrap gap-2 text-xs font-bold">
-            <span className="rounded-full bg-white/15 px-3.5 py-1.5 backdrop-blur-md">
-              นักเรียน {schoolStats.active.students} คน
-            </span>
-            <span className="rounded-full bg-white/15 px-3.5 py-1.5 backdrop-blur-md">
-              ครูและบุคลากร {schoolStats.active.teachersAndStaff} คน
-            </span>
-            <span className="rounded-full bg-bpp-gold px-3.5 py-1.5 text-[#0E2D52]">
-              ผู้บริหาร {schoolStats.active.executives} คน
-            </span>
-          </div>
         </div>
-      </div>
+      </BlurFade>
 
       {/* 2-Column Layout */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
@@ -187,8 +196,13 @@ export function AboutPage() {
               gradientFrom="#0D47A1"
               gradientTo="#1E88E5"
               gradientColor="rgba(30, 136, 229, 0.08)"
-              className="rounded-3xl border border-border bg-card shadow-sm"
+              className="relative overflow-hidden rounded-3xl border border-border bg-card shadow-sm"
             >
+              <ShineBorder
+                borderWidth={1.5}
+                duration={12}
+                shineColor={['#0D47A1', '#1E88E5', '#FFB300']}
+              />
               <div className="p-5 sm:p-6">
                 <div
                   role="tablist"

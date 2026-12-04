@@ -175,6 +175,29 @@ export interface SiteNavigationItem {
   isExternal?: boolean
 }
 
+export interface YoutubeVideoItem {
+  id: string
+  title: string
+  watchUrl: string
+  embedUrl: string
+}
+
+export interface EducationNewsLink {
+  id: string
+  title: string
+  source: string
+  url: string
+  dateLabel: string
+}
+
+export const originalBannerUrl =
+  'https://uppic.retc.ac.th/uploadss/1780735813_1600_x_420_px.png'
+
+export const bannerFallbackUrl = './images/campus-main-building.jpg'
+
+export const publicRelationsUrl =
+  'https://script.google.com/macros/s/AKfycbyGxbWzzjeaIx0lmHV7Qmwgg6wHR5YoexqlnAV9Qiqj4MKj9A1hM5POQkyjtcEpqtmr/exec'
+
 export const schoolProfile: SchoolProfile = {
   nameTh: 'โรงเรียนบ้านป่าไผ่',
   nameEn: 'Banpaphai School',
@@ -203,8 +226,7 @@ export const schoolProfile: SchoolProfile = {
     role: 'ครูผู้รับผิดชอบเว็บไซต์',
     phone: '0962187634',
   },
-  legacyBannerUrl:
-    'https://uppic.retc.ac.th/uploadss/1780735813_1600_x_420_px.png?v=20260606',
+  legacyBannerUrl: originalBannerUrl,
   mapQuery:
     'โรงเรียนบ้านป่าไผ่ เลขที่ 399 หมู่ 1 ตำบลจันทึก อำเภอปากช่อง จังหวัดนครราชสีมา 30130',
 }
@@ -885,4 +907,49 @@ export const mainNavigation: SiteNavigationItem[] = [
   { id: 'news-ita', label: 'ข่าวสารและ ITA', href: '#news-ita' },
   { id: 'services', label: 'BPP Service & นิเทศ', href: '#services' },
   { id: 'contact', label: 'ติดต่อสอบถาม', href: '#contact' },
+]
+
+export const schoolYoutubeVideos: YoutubeVideoItem[] = [
+  {
+    id: 'x6T_35aZvoU',
+    title: 'แนะนำโรงเรียน',
+    watchUrl: 'https://youtu.be/x6T_35aZvoU',
+    embedUrl: 'https://www.youtube.com/embed/x6T_35aZvoU',
+  },
+  {
+    id: '8bxU4YkjbDs',
+    title: 'การนิเทศการจัดการศึกษา Active Learning และ Obec Content Center',
+    watchUrl: 'https://youtu.be/8bxU4YkjbDs',
+    embedUrl: 'https://www.youtube.com/embed/8bxU4YkjbDs',
+  },
+  {
+    id: 'e-k-Vq3TdMs',
+    title: 'การจัดการเรียนรู้ประวัติศาสตร์และ Active Learning',
+    watchUrl: 'https://youtu.be/e-k-Vq3TdMs',
+    embedUrl: 'https://www.youtube.com/embed/e-k-Vq3TdMs',
+  },
+]
+
+export const educationNewsLinks: EducationNewsLink[] = [
+  {
+    id: 'google-news',
+    title: 'ติดตามข่าวการศึกษาไทยล่าสุด',
+    source: 'Google News',
+    url: 'https://news.google.com/search?q=%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2&hl=th&gl=TH&ceid=TH:th',
+    dateLabel: 'อัปเดตต่อเนื่อง',
+  },
+  {
+    id: 'moe',
+    title: 'ข่าวนโยบายและกิจกรรมด้านการศึกษา',
+    source: 'กระทรวงศึกษาธิการ (MOE)',
+    url: 'https://www.moe.go.th/',
+    dateLabel: 'เว็บไซต์ทางการ',
+  },
+  {
+    id: 'obec',
+    title: 'อัปเดตประกาศและข่าวสารสถานศึกษา',
+    source: 'สพฐ. (OBEC)',
+    url: 'https://www.obec.go.th/',
+    dateLabel: 'หน่วยงานต้นสังกัด',
+  },
 ]

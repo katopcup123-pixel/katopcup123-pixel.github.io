@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { FloatingSupportChat } from '@/components/FloatingSupportChat'
 import { WindowShell } from '@/components/WindowShell'
 import { usePageRoute } from '@/lib/router'
 import { HomePage } from '@/pages/HomePage'
@@ -44,6 +45,7 @@ export function App() {
       {activePage === 'services' && <ServicesPage />}
       {activePage === 'supervision' && <SupervisionPage />}
       {activePage === 'contact' && <ContactPage />}
+      <FloatingSupportChat />
     </WindowShell>
   )
 }

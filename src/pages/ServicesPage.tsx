@@ -9,8 +9,10 @@ import {
   ShieldCheck,
   UtensilsCrossed,
 } from 'lucide-react'
+import { AuroraText } from '@/components/ui/aurora-text'
 import { BlurFade } from '@/components/ui/blur-fade'
-import { BorderBeam } from '@/components/ui/border-beam'
+import { Meteors } from '@/components/ui/meteors'
+import { ShineBorder } from '@/components/ui/shine-border'
 import { bppServices, type BppServiceSystem } from '@/data/schoolData'
 import { cn } from '@/lib/utils'
 
@@ -60,35 +62,52 @@ export function ServicesPage() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-16 -bottom-20 size-80 rounded-full bg-[#1B64D8]/45 blur-3xl"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <Meteors
+          number={16}
+          className="bg-[#22C7F4]/80 shadow-[0_0_8px_#22C7F4]"
+        />
+      </div>
 
       <div className="relative z-10 space-y-6">
         {/* Header */}
-        <div className="flex flex-col gap-4 border-b border-white/15 pb-6 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#22C7F4]/40 bg-white/10 px-3.5 py-1 text-xs font-bold text-[#22C7F4] backdrop-blur-md">
-              <span>BANPAPHAI SCHOOL PORTAL</span>
-            </span>
-            <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
-              BPP Service · ระบบงานภายในโรงเรียน
-            </h1>
-            <p className="mt-1.5 max-w-2xl text-xs text-sky-100/85 sm:text-sm">
-              ศูนย์รวมทางเข้าสู่ระบบงานธุรการ เยี่ยมบ้านนักเรียน อาหารกลางวัน เกียรติบัตร และการดูแลช่วยเหลือนักเรียนในหน้าเดียว
-            </p>
-          </div>
-
-          <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 px-4 py-3 text-xs text-emerald-100 backdrop-blur-md">
-            <ShieldCheck
-              className="mt-0.5 size-4 shrink-0 text-emerald-300"
-              aria-hidden="true"
-            />
+        <BlurFade delay={0.03}>
+          <div className="flex flex-col gap-4 border-b border-white/15 pb-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <p className="font-bold text-white">ปรับปรุงความปลอดภัยแล้ว</p>
-              <p className="mt-0.5 text-[11px] text-emerald-100/90">
-                ไม่ฝังรหัสผ่านไว้ในหน้าเว็บ การยืนยันตัวตนทำผ่านบัญชี Google ของแต่ละระบบโดยตรง
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#22C7F4]/40 bg-white/10 px-3.5 py-1 text-xs font-bold text-[#22C7F4] backdrop-blur-md">
+                <span>BANPAPHAI SCHOOL PORTAL</span>
+              </span>
+              <h1 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
+                <AuroraText
+                  colors={['#22C7F4', '#90CAF9', '#EC1B93', '#FFE019']}
+                  className="py-0.5 leading-snug"
+                >
+                  BPP Service
+                </AuroraText>{' '}
+                · ระบบงานภายในโรงเรียน
+              </h1>
+              <p className="mt-1.5 max-w-2xl text-xs text-sky-100/85 sm:text-sm">
+                ศูนย์รวมทางเข้าสู่ระบบงานธุรการ เยี่ยมบ้านนักเรียน อาหารกลางวัน เกียรติบัตร และการดูแลช่วยเหลือนักเรียนในหน้าเดียว
               </p>
             </div>
+
+            <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 px-4 py-3 text-xs text-emerald-100 backdrop-blur-md">
+              <ShieldCheck
+                className="mt-0.5 size-4 shrink-0 text-emerald-300"
+                aria-hidden="true"
+              />
+              <div>
+                <p className="font-bold text-white">ปรับปรุงความปลอดภัยแล้ว</p>
+                <p className="mt-0.5 text-[11px] text-emerald-100/90">
+                  ไม่ฝังรหัสผ่านไว้ในหน้าเว็บ การยืนยันตัวตนทำผ่านบัญชี Google ของแต่ละระบบโดยตรง
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
+        </BlurFade>
 
         {/* 6 Neon Glass Service Cards */}
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -112,12 +131,10 @@ export function ServicesPage() {
                   )}
                 >
                   {isActive && (
-                    <BorderBeam
-                      size={110}
-                      duration={9}
-                      delay={idx * 1.2}
-                      colorFrom={meta.color}
-                      colorTo="#FFE019"
+                    <ShineBorder
+                      borderWidth={1.5}
+                      duration={10 + idx}
+                      shineColor={[meta.color, '#22C7F4', '#FFE019']}
                     />
                   )}
 

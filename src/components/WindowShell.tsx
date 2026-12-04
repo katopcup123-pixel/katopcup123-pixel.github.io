@@ -14,11 +14,15 @@ import {
   Phone,
   PhoneCall,
   ShieldCheck,
+  Sparkles,
   Sun,
   Users,
   X,
 } from 'lucide-react'
+import { SchoolMascots } from '@/components/SchoolMascots'
 import { Dock, DockIcon } from '@/components/ui/dock'
+import { Particles } from '@/components/ui/particles'
+import { ScrollProgress } from '@/components/ui/scroll-progress'
 import { itaOnline2025, schoolProfile } from '@/data/schoolData'
 import { PAGE_ROUTES, type PageId } from '@/lib/router'
 import { cn } from '@/lib/utils'
@@ -50,6 +54,7 @@ export function WindowShell({
   children,
 }: WindowShellProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [showMascots, setShowMascots] = useState(true)
 
   useEffect(() => {
     if (!mobileOpen) return
@@ -67,8 +72,23 @@ export function WindowShell({
 
   return (
     <div className="relative min-h-screen px-2.5 pt-3 pb-28 sm:px-5 sm:pt-5 lg:px-8">
+      {/* Top Viewport Glowing Scroll Progress */}
+      <ScrollProgress className="z-[60] h-[3px] bg-linear-to-r from-[#0D47A1] via-[#1E88E5] to-[#FFB300] shadow-[0_0_12px_rgba(30,136,229,0.65)]" />
+
+      {/* Ambient Interactive Particle Canvas */}
+      <Particles
+        className="pointer-events-none fixed inset-0 z-0"
+        quantity={45}
+        ease={80}
+        size={0.6}
+        color={theme === 'dark' ? '#90CAF9' : '#1E88E5'}
+      />
+
+      {/* Desktop Bamboo & School Mascot Decorations */}
+      <SchoolMascots showDecorations={showMascots} />
+
       {/* Main macOS Liquid Glass Window */}
-      <div className="macos-window mx-auto max-w-7xl overflow-hidden">
+      <div className="macos-window relative z-20 mx-auto max-w-7xl overflow-hidden">
         {/* Top macOS Traffic-Light Bar + Running Welcome Marquee */}
         <div className="flex items-center gap-3 border-b border-border/70 bg-white/55 px-3.5 py-2 backdrop-blur-md sm:px-5 dark:bg-white/5">
           <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
@@ -87,6 +107,26 @@ export function WindowShell({
               </span>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setShowMascots((prev) => !prev)}
+            aria-pressed={showMascots}
+            aria-label={
+              showMascots
+                ? 'ซ่อนตัวการ์ตูนและต้นไผ่ตกแต่ง'
+                : 'แสดงตัวการ์ตูนและต้นไผ่ตกแต่ง'
+            }
+            title={showMascots ? 'ซ่อนการ์ตูนตกแต่ง' : 'แสดงการ์ตูนตกแต่ง'}
+            className={cn(
+              'hidden size-8 shrink-0 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-ring xl:inline-flex',
+              showMascots
+                ? 'border-bpp-emerald/45 bg-bpp-emerald/15 text-bpp-emerald hover:bg-bpp-emerald/25'
+                : 'border-border bg-card/85 text-muted-foreground hover:border-bpp-electric/45 hover:bg-secondary'
+            )}
+          >
+            <Sparkles className="size-4" aria-hidden="true" />
+          </button>
 
           <button
             type="button"
