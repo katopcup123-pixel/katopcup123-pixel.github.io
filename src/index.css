@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Noto Sans Thai", "Geist Variable", system-ui, -apple-system, sans-serif;
+
+  /* Banpaphai Futuristic Brand Tokens */
+  --color-bpp-royal: var(--bpp-royal);
+  --color-bpp-electric: var(--bpp-electric);
+  --color-bpp-cyan: var(--bpp-cyan);
+  --color-bpp-gold: var(--bpp-gold);
+  --color-bpp-ice: var(--bpp-ice);
+  --color-bpp-navy: var(--bpp-navy);
+  --color-bpp-emerald: var(--bpp-emerald);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Magic UI Animations */
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+  --animate-shiny-text: shiny-text 8s infinite;
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+
+  @keyframes shimmer-slide {
+    to {
+      transform: translate(calc(100cqw - 100%), 0);
+    }
+  }
+  @keyframes spin-around {
+    0% {
+      transform: translateZ(0) rotate(0);
+    }
+    15%,
+    35% {
+      transform: translateZ(0) rotate(90deg);
+    }
+    65%,
+    85% {
+      transform: translateZ(0) rotate(270deg);
+    }
+    100% {
+      transform: translateZ(0) rotate(360deg);
+    }
+  }
+  @keyframes shiny-text {
+    0%,
+    90%,
+    100% {
+      background-position: calc(-100% - var(--shiny-width)) 0;
+    }
+    30%,
+    60% {
+      background-position: calc(100% + var(--shiny-width)) 0;
+    }
+  }
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
+    }
+  }
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
+    }
+  }
+}
+
+/* Light Theme (Default Luminous Futuristic Ice-Sky) */
+:root {
+  --bpp-royal: #0d47a1;
+  --bpp-electric: #1e88e5;
+  --bpp-cyan: #90caf9;
+  --bpp-gold: #ffb300;
+  --bpp-ice: #f4faff;
+  --bpp-navy: #0e2d52;
+  --bpp-emerald: #36a852;
+
+  --background: #f4faff;
+  --foreground: #0e2d52;
+  --card: #ffffff;
+  --card-foreground: #0e2d52;
+  --popover: #ffffff;
+  --popover-foreground: #0e2d52;
+  --primary: #0d47a1;
+  --primary-foreground: #f4faff;
+  --secondary: #e8f6ff;
+  --secondary-foreground: #0d47a1;
+  --muted: #e3f0fb;
+  --muted-foreground: #3f5c7a;
+  --accent: #ffb300;
+  --accent-foreground: #0e2d52;
+  --destructive: #d32f2f;
+  --border: rgba(13, 71, 161, 0.14);
+  --input: rgba(13, 71, 161, 0.2);
+  --ring: #1e88e5;
+
+  --chart-1: #0d47a1;
+  --chart-2: #1e88e5;
+  --chart-3: #90caf9;
+  --chart-4: #ffb300;
+  --chart-5: #36a852;
+  --radius: 0.875rem;
+
+  --sidebar: #edf6ff;
+  --sidebar-foreground: #0e2d52;
+  --sidebar-primary: #0d47a1;
+  --sidebar-primary-foreground: #f4faff;
+  --sidebar-accent: #dbedff;
+  --sidebar-accent-foreground: #0d47a1;
+  --sidebar-border: rgba(13, 71, 161, 0.14);
+  --sidebar-ring: #1e88e5;
+}
+
+/* Dark Theme (Deep Sapphire Futuristic) */
+.dark {
+  --bpp-royal: #1e88e5;
+  --bpp-electric: #64b5f6;
+  --bpp-cyan: #90caf9;
+  --bpp-gold: #ffca28;
+  --bpp-ice: #061428;
+  --bpp-navy: #e8f4ff;
+  --bpp-emerald: #4ade80;
+
+  --background: #061428;
+  --foreground: #eaf4ff;
+  --card: #0b1f3d;
+  --card-foreground: #eaf4ff;
+  --popover: #0b1f3d;
+  --popover-foreground: #eaf4ff;
+  --primary: #1e88e5;
+  --primary-foreground: #ffffff;
+  --secondary: #102a52;
+  --secondary-foreground: #90caf9;
+  --muted: #102a52;
+  --muted-foreground: #9ec0e6;
+  --accent: #ffb300;
+  --accent-foreground: #061428;
+  --destructive: #ef5350;
+  --border: rgba(144, 202, 249, 0.18);
+  --input: rgba(144, 202, 249, 0.22);
+  --ring: #90caf9;
+
+  --chart-1: #1e88e5;
+  --chart-2: #90caf9;
+  --chart-3: #ffb300;
+  --chart-4: #36a852;
+  --chart-5: #0d47a1;
+
+  --sidebar: #091a34;
+  --sidebar-foreground: #eaf4ff;
+  --sidebar-primary: #1e88e5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #122e59;
+  --sidebar-accent-foreground: #90caf9;
+  --sidebar-border: rgba(144, 202, 249, 0.18);
+  --sidebar-ring: #90caf9;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-bpp-cyan/40 selection:text-bpp-navy;
+  }
+}
+
+/* Futuristic Banpaphai Glassmorphism & Surface Utilities */
+@layer utilities {
+  .glass-surface {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.78),
+      rgba(244, 250, 255, 0.62)
+    );
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid rgba(13, 71, 161, 0.12);
+    box-shadow: 0 10px 34px -14px rgba(13, 71, 161, 0.18);
+  }
+
+  .dark .glass-surface {
+    background: linear-gradient(
+      135deg,
+      rgba(11, 31, 61, 0.78),
+      rgba(6, 20, 40, 0.68)
+    );
+    border: 1px solid rgba(144, 202, 249, 0.18);
+    box-shadow: 0 14px 40px -16px rgba(0, 0, 0, 0.55);
+  }
+
+  .glass-nav {
+    background: rgba(244, 250, 255, 0.82);
+    backdrop-filter: blur(18px) saturate(170%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    border-bottom: 1px solid rgba(13, 71, 161, 0.12);
+  }
+
+  .dark .glass-nav {
+    background: rgba(6, 20, 40, 0.82);
+    border-bottom: 1px solid rgba(144, 202, 249, 0.16);
+  }
+
+  .bpp-hero-glow {
+    background:
+      radial-gradient(circle at 18% 15%, rgba(30, 136, 229, 0.2), transparent 46%),
+      radial-gradient(circle at 82% 20%, rgba(144, 202, 249, 0.34), transparent 42%),
+      radial-gradient(circle at 60% 85%, rgba(255, 179, 0, 0.12), transparent 40%);
+  }
+
+  .dark .bpp-hero-glow {
+    background:
+      radial-gradient(circle at 18% 15%, rgba(30, 136, 229, 0.28), transparent 48%),
+      radial-gradient(circle at 82% 20%, rgba(144, 202, 249, 0.16), transparent 42%),
+      radial-gradient(circle at 60% 85%, rgba(255, 179, 0, 0.1), transparent 40%);
+  }
+}
