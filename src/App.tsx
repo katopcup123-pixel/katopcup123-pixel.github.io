@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react'
-import { Navbar } from '@/components/Navbar'
-import { Footer } from '@/components/Footer'
-import { HeroSection } from '@/sections/HeroSection'
-import { AboutSection } from '@/sections/AboutSection'
-import { StructureStaffSection } from '@/sections/StructureStaffSection'
-import { NewsItaSection } from '@/sections/NewsItaSection'
-import { ServicesSupervisionSection } from '@/sections/ServicesSupervisionSection'
-import { ContactChatSection } from '@/sections/ContactChatSection'
+import { WindowShell } from '@/components/WindowShell'
+import { usePageRoute } from '@/lib/router'
+import { HomePage } from '@/pages/HomePage'
+import { AboutPage } from '@/pages/AboutPage'
+import { StaffPage } from '@/pages/StaffPage'
+import { StructurePage } from '@/pages/StructurePage'
+import { NewsItaPage } from '@/pages/NewsItaPage'
+import { ServicesPage } from '@/pages/ServicesPage'
+import { SupervisionPage } from '@/pages/SupervisionPage'
+import { ContactPage } from '@/pages/ContactPage'
 
 export function App() {
+  const { activePage, navigate } = usePageRoute()
+
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window === 'undefined') return 'light'
     const stored = window.localStorage.getItem('bpp-theme')
@@ -26,18 +30,21 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <Navbar theme={theme} onToggleTheme={handleToggleTheme} />
-      <main id="main-content" className="flex-1">
-        <HeroSection />
-        <AboutSection />
-        <StructureStaffSection />
-        <NewsItaSection />
-        <ServicesSupervisionSection />
-        <ContactChatSection />
-      </main>
-      <Footer />
-    </div>
+    <WindowShell
+      activePage={activePage}
+      onNavigate={navigate}
+      theme={theme}
+      onToggleTheme={handleToggleTheme}
+    >
+      {activePage === 'home' && <HomePage onNavigate={navigate} />}
+      {activePage === 'about' && <AboutPage />}
+      {activePage === 'staff' && <StaffPage />}
+      {activePage === 'structure' && <StructurePage />}
+      {activePage === 'news' && <NewsItaPage onNavigate={navigate} />}
+      {activePage === 'services' && <ServicesPage />}
+      {activePage === 'supervision' && <SupervisionPage />}
+      {activePage === 'contact' && <ContactPage />}
+    </WindowShell>
   )
 }
 
